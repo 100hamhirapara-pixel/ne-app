@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B3D5C">
+<meta name="theme-color" content="#1E8E3E">
 <title>Navi Energy</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script src="config.js"></script>
 <style>
-:root{--navy:#0B3D5C;--navy2:#0E4A6F;--amber:#F5A623;--bg:#F3F5F7;--card:#fff;--text:#16222E;--muted:#667380;--line:#E2E6EA;--red:#C93C3C;--green:#1C8F59}
+:root{--navy:#1E8E3E;--navy2:#146B2E;--amber:#1E8E3E;--bg:#F2F7F3;--card:#fff;--text:#16222E;--muted:#667380;--line:#E2E6EA;--red:#C93C3C;--green:#1C8F59}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.4}
@@ -40,20 +40,36 @@ label.f{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px;font-w
 .btn{width:100%;padding:14px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-weight:700;font-size:16px;margin-top:18px}
 .btn:active{opacity:.85}
 .btn[disabled]{opacity:.55}
-.btn.amber{background:var(--amber);color:#1b1b1b}
+.btn.amber{background:var(--amber);color:#fff}
 .btn.ghost{background:#EEF2F5;color:var(--text)}
 .btn.red{background:#FBEAEA;color:var(--red)}
 .msg{min-height:20px;margin-top:12px;font-size:14px;text-align:center;color:var(--red)}
 .msg.ok{color:var(--green)}
 
-/* Home */
-.search{width:100%;padding:12px 14px 12px 40px;border:1px solid var(--line);border-radius:12px;font-size:16px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23667380' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='M13 13l4 4'/%3E%3C/svg%3E") no-repeat 13px center;outline:none}
-h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:20px 4px 10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 6px 12px;text-align:center;user-select:none;transition:transform .08s}
-.tile:active{transform:scale(.95);background:#F7F9FB}
-.tile .i{font-size:34px;line-height:40px;height:40px}
-.tile .n{font-size:13px;font-weight:600;margin-top:8px;line-height:1.25;word-break:break-word}
+/* Home: phone ni home screen jevu */
+#vHome{min-height:100vh;background:linear-gradient(180deg,#E7F5EA 0%,#F7FBF8 55%,#FFFFFF 100%)}
+#vHome header{background:transparent;color:var(--text);padding-bottom:4px}
+#vHome header .t b{font-size:20px}
+#vHome header .t small{color:var(--muted);opacity:1}
+#vHome .ib:active{background:rgba(30,142,62,.12)}
+.search{width:100%;padding:11px 14px 11px 40px;border:1px solid #D5E8DA;border-radius:24px;font-size:15px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23667380' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='M13 13l4 4'/%3E%3C/svg%3E") no-repeat 13px center;outline:none;box-shadow:0 1px 3px rgba(20,80,40,.06)}
+.search:focus{border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 8px;margin-top:22px}
+@media (min-width:560px){.grid{grid-template-columns:repeat(6,1fr)}}
+.tile{display:flex;flex-direction:column;align-items:center;user-select:none;-webkit-user-select:none;background:none;border:0;padding:0}
+.tile .i{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;font-size:32px;line-height:1;background:#fff;box-shadow:0 3px 10px rgba(20,80,40,.12),inset 0 0 0 1px rgba(30,142,62,.10);transition:transform .08s}
+.tile:active .i{transform:scale(.9)}
+.tile .n{font-size:12.5px;font-weight:500;margin-top:7px;line-height:1.25;text-align:center;max-width:78px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#1F2A24}
+.c0 .i{background:linear-gradient(145deg,#FFFFFF,#E3F4E7)}
+.c1 .i{background:linear-gradient(145deg,#FFFFFF,#DDF0F6)}
+.c2 .i{background:linear-gradient(145deg,#FFFFFF,#FFF2D9)}
+.c3 .i{background:linear-gradient(145deg,#FFFFFF,#EDE6FA)}
+.c4 .i{background:linear-gradient(145deg,#FFFFFF,#FCE4E4)}
+.c5 .i{background:linear-gradient(145deg,#FFFFFF,#E4ECFB)}
+.dock{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);max-width:520px;margin:0 auto;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:26px;padding:10px 6px;box-shadow:0 6px 24px rgba(20,80,40,.14);z-index:4}
+.dock .grid{margin:0;gap:0 8px}
+.dock .tile .n{display:none}
+.homepad{height:110px}
 .empty{text-align:center;color:var(--muted);padding:40px 16px}
 .empty div{font-size:40px;margin-bottom:8px}
 
@@ -74,27 +90,29 @@ h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute
 .row .bd{flex:1;min-width:0}
 .row .bd b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row .bd small{color:var(--muted);font-size:13px}
-.tag{font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;background:#E8F0F6;color:var(--navy)}
+.tag{font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;background:#E6F4EA;color:var(--navy)}
 .tag.off{background:#F6E7E7;color:var(--red)}
-.fab{position:fixed;right:18px;bottom:calc(env(safe-area-inset-bottom) + 20px);z-index:6;background:var(--amber);color:#1b1b1b;border:0;border-radius:28px;padding:14px 20px;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.fab{position:fixed;right:18px;bottom:calc(env(safe-area-inset-bottom) + 20px);z-index:6;background:var(--amber);color:#fff;border:0;border-radius:28px;padding:14px 20px;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.2)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:8px 12px;font-size:14px;font-weight:600;color:var(--muted)}
 .chip.on{border-color:var(--navy);background:var(--navy);color:#fff}
 .sw{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
 .sw input{width:22px;height:22px;accent-color:var(--navy)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pinbox{background:#FFF7E8;border:1px dashed var(--amber);border-radius:14px;padding:16px;text-align:center;margin-top:12px}
+.pinbox{background:#EEF8F0;border:1px dashed var(--amber);border-radius:14px;padding:16px;text-align:center;margin-top:12px}
 .pinbox b{font-size:30px;letter-spacing:.3em;display:block;margin:6px 0}
 
 /* In-app frame */
 #frame{position:fixed;inset:0;z-index:30;background:#fff;display:flex;flex-direction:column}
+#frame header{padding-top:calc(env(safe-area-inset-top) + 4px);padding-bottom:4px}
+#frame header .t b{font-size:16px}
 #frame iframe{flex:1;border:0;width:100%}
 
 /* Toast */
 #toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translateX(-50%);background:#16222E;color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;z-index:50;max-width:90%;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .spin{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-3px}
 @keyframes sp{to{transform:rotate(360deg)}}
-.sync{height:3px;background:linear-gradient(90deg,transparent,var(--amber),transparent);background-size:200% 100%;animation:sy 1s linear infinite}
+.sync{height:3px;background:linear-gradient(90deg,transparent,#7BD389,transparent);background-size:200% 100%;animation:sy 1s linear infinite}
 @keyframes sy{from{background-position:200% 0}to{background-position:-200% 0}}
 </style>
 </head>
@@ -150,7 +168,9 @@ h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute
   <main>
     <input class="search" id="q" type="search" placeholder="App shodho…" autocomplete="off">
     <div id="appList"></div>
+    <div class="homepad"></div>
   </main>
+  <div id="dock" class="dock hide"></div>
 </section>
 
 <!-- ADMIN -->
@@ -188,8 +208,8 @@ const store = {
   get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
   set(k,v){ try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
 };
-const S = { token: store.get('ne_token'), user: store.get('ne_user'), apps: store.get('ne_apps') || [],
-            uses: store.get('ne_uses') || {}, pin: null, admin: { tab: 'users', users: [], apps: [], roles: [] } };
+const S = { token: store.get('ne_token'), user: store.get('ne_user'), apps: store.get('neapp_apps') || [],
+            uses: store.get('neapp_uses') || {}, pin: null, admin: { tab: 'users', users: [], apps: [], roles: [] } };
 let installEvt = null;
 
 /* ---------- API ---------- */
@@ -221,9 +241,9 @@ $('#back').onclick = closeSheet;
 function saveSession(d) {
   if (d.token) { S.token = d.token; store.set('ne_token', d.token); }
   if (d.user) { S.user = d.user; store.set('ne_user', d.user); }
-  if (d.apps) { S.apps = d.apps; store.set('ne_apps', d.apps); }
+  if (d.apps) { S.apps = d.apps; store.set('neapp_apps', d.apps); }
 }
-function clearSession() { S.token = null; S.user = null; S.apps = []; ['ne_token','ne_user','ne_apps'].forEach(k => store.set(k, null)); }
+function clearSession() { S.token = null; S.user = null; S.apps = []; ['ne_token','ne_user','neapp_apps'].forEach(k => store.set(k, null)); }
 
 /* ---------- LOGIN ---------- */
 $('#fLogin').onsubmit = async e => {
@@ -283,46 +303,53 @@ function renderHome() {
   $('#hRole').textContent = (CFG.COMPANY || 'Navi Energy') + (u.role ? ' · ' + u.role : '');
   const q = $('#q').value.trim().toLowerCase();
   const list = S.apps.filter(a => !q || (a.name + ' ' + a.category).toLowerCase().includes(q));
-  const box = $('#appList');
+  const box = $('#appList'), dock = $('#dock');
+  dock.classList.add('hide');
   if (!S.apps.length) { box.innerHTML = '<div class="empty"><div>📭</div>Tamara role mate hal koi app nathi.<br>Admin ne kaho.</div>'; return; }
   if (!list.length) { box.innerHTML = '<div class="empty"><div>🔍</div>"' + esc(q) + '" naam ni koi app nathi</div>'; return; }
-  let html = '';
-  if (!q) {
+  box.innerHTML = '<div class="grid">' + list.map(tile).join('') + '</div>';
+  if (!q && S.apps.length > 4) {
     const recent = S.apps.filter(a => S.uses[a.id]).sort((a,b) => S.uses[b.id] - S.uses[a.id]).slice(0, 4);
-    if (recent.length >= 2 && S.apps.length > 6) html += section('⭐ Vadhare vaprati', recent);
+    if (recent.length) { dock.innerHTML = '<div class="grid">' + recent.map(tile).join('') + '</div>'; dock.classList.remove('hide'); }
   }
-  const cats = [];
-  list.forEach(a => { if (!cats.includes(a.category)) cats.push(a.category); });
-  cats.forEach(c => html += section(c, list.filter(a => a.category === c)));
-  box.innerHTML = html;
 }
-function section(title, apps) {
-  return '<h3>' + esc(title) + '</h3><div class="grid">' + apps.map(a =>
-    '<div class="tile" role="button" tabindex="0" data-app="' + esc(a.id) + '"><div class="i">' + esc(a.icon) + '</div><div class="n">' + esc(a.name) + '</div></div>').join('') + '</div>';
+function catClass(c) {
+  const cats = []; S.apps.forEach(a => { if (!cats.includes(a.category)) cats.push(a.category); });
+  return 'c' + (Math.max(0, cats.indexOf(c)) % 6);
 }
-$('#appList').onclick = e => { const t = e.target.closest('[data-app]'); if (t) openApp(S.apps.find(a => a.id === t.dataset.app)); };
+function tile(a) {
+  return '<div class="tile ' + catClass(a.category) + '" role="button" tabindex="0" data-app="' + esc(a.id) + '"><div class="i">' + esc(a.icon) + '</div><div class="n">' + esc(a.name) + '</div></div>';
+}
+const onTile = e => { const t = e.target.closest('[data-app]'); if (t) openApp(S.apps.find(a => a.id === t.dataset.app)); };
+$('#appList').onclick = onTile;
+$('#dock').onclick = onTile;
 $('#q').oninput = renderHome;
 
 function appUrl(a) {
   if (!a.passToken) return a.url;
   return a.url + (a.url.includes('?') ? '&' : '?') + 'ne_token=' + encodeURIComponent(S.token);
 }
+// Kevi rite khule:
+// - NE App ni potani screen (/ne-app/...) -> sidhi
+// - Navi Energy ni biji GitHub app (jem ke NE Stock, /ne-stock/) -> NE App ni andar aakhi screen ma
+// - Bahar ni app (Apps Script, Claude page, Sheet) -> potani aakhi window ma, badha functions sathe
 function openApp(a) {
-  if (!a) return;
-  S.uses[a.id] = Date.now(); store.set('ne_uses', S.uses);
+  if (!a || !a.url) { toast('Aa app no link nathi. Admin ne kaho.'); return; }
+  S.uses[a.id] = Date.now(); store.set('neapp_uses', S.uses);
   const url = appUrl(a);
-  let same = false;
-  try { same = new URL(url, location.href).origin === location.origin; } catch (e) {}
-  if (same) { location.href = url; return; }   // NE App ni potani screen (jem ke Stock) — app ni andar j khule
-  if (a.openMode === 'inapp') {
+  let u = null;
+  try { u = new URL(url, location.href); } catch (e) {}
+  const base = location.pathname.replace(/[^/]*$/, '');
+  if (u && u.origin === location.origin && u.pathname.indexOf(base) === 0) { location.href = url; return; }
+  if (u && u.origin === location.origin) {
     $('#frameTitle').textContent = a.name;
     $('#frameEl').src = url;
     $('#bFrameExt').onclick = () => window.open(url, '_blank', 'noopener');
     $('#frame').classList.remove('hide');
     history.pushState({ frame: 1 }, '');
-  } else {
-    window.open(url, '_blank', 'noopener');
+    return;
   }
+  window.open(url, '_blank', 'noopener');
 }
 function closeFrame() { $('#frame').classList.add('hide'); $('#frameEl').src = 'about:blank'; }
 $('#bFrameBack').onclick = () => history.back();
@@ -449,7 +476,7 @@ function appForm(a) {
     '<label class="f">URL</label><input class="in" id="aU" type="url" placeholder="https://…" value="' + esc(a.url) + '">' +
     '<label class="f">Category</label><input class="in" id="aC" list="catList" value="' + esc(a.category) + '"><datalist id="catList">' + cats.map(c => '<option value="' + esc(c) + '">').join('') + '</datalist>' +
     '<label class="f">Kon joi shake?</label><div class="chips" id="aR">' + allRoles.map(r => '<button type="button" class="chip' + (a.roles.includes(r) ? ' on' : '') + '" data-r="' + esc(r) + '">' + esc(r) + '</button>').join('') + '</div>' +
-    '<label class="f">Kevi rite khule</label><select class="in" id="aM"><option value="tab"' + (a.openMode !== 'inapp' ? ' selected' : '') + '>Navi tab ma (safe, badhi app mate chale)</option><option value="inapp"' + (a.openMode === 'inapp' ? ' selected' : '') + '>App ni andar j</option></select>' +
+    '<label class="f">Kevi rite khule</label><select class="in" id="aM"><option value="tab"' + (a.openMode !== 'inapp' ? ' selected' : '') + '>Navi tab ma</option><option value="inapp"' + (a.openMode === 'inapp' ? ' selected' : '') + '>App ni andar j</option></select><small style="color:var(--muted)">Navi Energy ni GitHub apps (jem ke NE Stock) NE App ni andar khule. Biji apps potani aakhi window ma khule.</small>' +
     '<div class="sw"><span>Active</span><input type="checkbox" id="aA"' + (a.active ? ' checked' : '') + '></div>' +
     '<div class="sw"><span>NE login pass karo (navi apps mate)</span><input type="checkbox" id="aT"' + (a.passToken ? ' checked' : '') + '></div>' +
     '<button class="btn" id="aSave">Save</button><div class="msg" id="aMsg"></div>');

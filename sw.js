@@ -1,5 +1,5 @@
 // App code update karo tyare aa VERSION badlo (e.g. ne-v1.0.1) — badha phone ma auto update thase
-const VERSION = 'ne-v1.0.0';
+const VERSION = 'ne-v1.1.0';
 const SHELL = ['./', './index.html', './config.js', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
